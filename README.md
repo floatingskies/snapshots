@@ -11,19 +11,12 @@ rollback.
 
 ## Instalação em uma linha
 
-Com o GitHub CLI autenticado (`gh auth login`):
-
-```sh
-gh api repos/floatingskies/snapshots/contents/install.sh -H "Accept: application/vnd.github.raw" | sh
-```
-
-O script baixa o código, compila e instala o binário em `~/.local/bin`.
-Ele avisa se essa pasta não estiver no `PATH`. O repositório é privado, por
-isso o comando usa `gh`; quando ele for público, também funciona:
-
 ```sh
 curl -fsSL https://raw.githubusercontent.com/floatingskies/snapshots/main/install.sh | sh
 ```
+
+O script baixa o código, compila e instala o binário em `~/.local/bin`.
+Ele avisa se essa pasta não estiver no `PATH`.
 
 ## Compilar e instalar
 
