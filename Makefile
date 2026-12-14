@@ -1,4 +1,4 @@
-APP      ?= arch-ops-snapshots
+APP      ?= snapshots
 PREFIX   ?= /usr/local
 BINDIR   ?= $(PREFIX)/bin
 GO       ?= go

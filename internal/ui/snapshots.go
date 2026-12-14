@@ -11,7 +11,7 @@ import (
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/floatingskies/arch-ops-snapshots/internal/sys"
+	"github.com/floatingskies/snapshots/internal/sys"
 )
 
 type snapshotsLoadedMsg struct {
@@ -215,7 +215,7 @@ func (t *snapshotsView) captureElevated() tea.Cmd {
 	if t.src.Tool == "" {
 		return t.load()
 	}
-	path := filepath.Join(os.TempDir(), fmt.Sprintf("arch-ops-snap-%d.csv", time.Now().UnixNano()))
+	path := filepath.Join(os.TempDir(), fmt.Sprintf("snapshots-%d.csv", time.Now().UnixNano()))
 	cmd, err := sys.SnapshotCaptureCommand(t.src, path)
 	if err != nil {
 		return t.app.setStatus(err.Error(), true)
@@ -382,7 +382,7 @@ func (t *snapshotsView) View(w, h int) string {
 			body += "\n"
 		}
 		body += fit(t.app.th.Warn.Render("Root access is required to list snapshots."), innerW) + "\n\n" +
-			fitBlock(wrapText(fmt.Sprintf("%s stores its list in a root-only location.\n\nPress R to load the list with %s.\nYou will get a password prompt, then the list appears here.\n\nYou can also start arch-ops snapshots as root.", tool, elevationName()), innerW), innerW, max(1, tableH))
+			fitBlock(wrapText(fmt.Sprintf("%s stores its list in a root-only location.\n\nPress R to load the list with %s.\nYou will get a password prompt, then the list appears here.\n\nYou can also start snapshots as root.", tool, elevationName()), innerW), innerW, max(1, tableH))
 	case t.src.Tool == "":
 		body = fitBlock(wrapText(`No snapshot tool detected.
 

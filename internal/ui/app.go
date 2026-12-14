@@ -135,7 +135,7 @@ func (a *App) View() string {
 }
 
 func (a *App) header(w int) string {
-	left := a.th.Accent.Render(" arch-ops ") + a.th.Muted.Render("│") + a.th.Text.Render(" snapshots ")
+	left := a.th.Accent.Render(" snapshots ")
 	right := a.th.Muted.Render("? help ")
 	if a.snap.loading {
 		right = a.sp.View() + " "
@@ -163,7 +163,7 @@ func (a *App) helpBar(w int) string {
 	return fit(" "+help, w)
 }
 
-const globalHelp = `arch-ops snapshots — keys
+const globalHelp = `snapshots — keys
 
  n                 create a snapshot (asks for a description)
  d                 delete the selected snapshot
@@ -175,5 +175,5 @@ const globalHelp = `arch-ops snapshots — keys
  y / n             accept / cancel a confirmation
  q / ctrl+c        quit
 
-snapper and timeshift both need root. arch-ops asks for the
+snapper and timeshift both need root. asks for the
 password through pkexec or sudo, then returns to the list.`

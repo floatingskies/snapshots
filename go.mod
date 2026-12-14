@@ -1,4 +1,4 @@
-module github.com/floatingskies/arch-ops-snapshots
+module github.com/floatingskies/snapshots
 
 go 1.24.2
 

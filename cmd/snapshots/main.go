@@ -6,13 +6,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/floatingskies/arch-ops-snapshots/internal/ui"
+	"github.com/floatingskies/snapshots/internal/ui"
 )
 
 func main() {
 	program := tea.NewProgram(ui.New(), tea.WithAltScreen())
 	if _, err := program.Run(); err != nil {
-		fmt.Fprintln(os.Stderr, "arch-ops-snapshots:", err)
+		fmt.Fprintln(os.Stderr, "snapshots:", err)
 		os.Exit(1)
 	}
 }

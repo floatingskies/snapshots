@@ -1,4 +1,4 @@
-# arch-ops-snapshots
+# snapshots
 
 TUI leve para snapshots Btrfs no Arch Linux + Hyprland. Detecta `snapper` ou
 `timeshift`, lista os snapshots e permite criar, apagar e ver as instruções de
@@ -14,7 +14,7 @@ rollback.
 Precisa de Go 1.24.2 ou mais novo.
 
 ```sh
-make build                 # gera bin/arch-ops-snapshots
+make build                 # gera bin/snapshots
 make install               # instala em /usr/local/bin (pede sudo)
 make install PREFIX=$HOME/.local   # instala em ~/.local/bin
 make run
@@ -40,15 +40,15 @@ Dependências de sistema: `snapper` (extra) ou `timeshift` (AUR).
 ## Hyprland
 
 ```ini
-windowrulev2 = float, class:^(arch-ops-snapshots)$
-windowrulev2 = size 1000 650, class:^(arch-ops-snapshots)$
-windowrulev2 = center, class:^(arch-ops-snapshots)$
-windowrulev2 = suppressevent maximize, class:^(arch-ops-snapshots)$
+windowrulev2 = float, class:^(snapshots)$
+windowrulev2 = size 1000 650, class:^(snapshots)$
+windowrulev2 = center, class:^(snapshots)$
+windowrulev2 = suppressevent maximize, class:^(snapshots)$
 
-bind = SUPER SHIFT, B, exec, foot -a arch-ops-snapshots -e arch-ops-snapshots
+bind = SUPER SHIFT, B, exec, foot -a snapshots -e snapshots
 ```
 
-Para Alacritty, use `alacritty --class arch-ops-snapshots -e arch-ops-snapshots`.
+Para Alacritty, use `alacritty --class snapshots -e snapshots`.
 O valor de `class:` precisa ser igual ao app-id do terminal.
 
 Se a sua versão do Hyprland avisar que `windowrulev2` é antigo, use a sintaxe
@@ -59,24 +59,24 @@ equivalente dela; os nomes das regras são os mesmos.
 Em `~/.config/waybar/config`:
 
 ```json
-"custom/arch-ops-snapshots": {
+"custom/snapshots": {
     "format": "󰁯",
     "tooltip": true,
-    "tooltip-format": "arch-ops snapshots",
-    "on-click": "foot -a arch-ops-snapshots -e arch-ops-snapshots"
+    "tooltip-format": "snapshots",
+    "on-click": "foot -a snapshots -e snapshots"
 }
 ```
 
-Inclua `"custom/arch-ops-snapshots"` em `modules-right` (ou `modules-left`).
+Inclua `"custom/snapshots"` em `modules-right` (ou `modules-left`).
 No `style.css`:
 
 ```css
-#custom-arch-ops-snapshots {
+#custom-snapshots {
     padding: 0 10px;
     color: @foreground;
 }
 
-#custom-arch-ops-snapshots:hover {
+#custom-snapshots:hover {
     background: @background-alt;
 }
 ```

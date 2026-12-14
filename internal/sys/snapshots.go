@@ -267,7 +267,7 @@ func ReadSnapshotCapture(path string) ([]Snapshot, error) {
 // SnapshotCreateCommand builds a manual snapshot command.
 func SnapshotCreateCommand(src SnapshotSource, config, description string) (*exec.Cmd, error) {
 	if description == "" {
-		description = "arch-ops manual snapshot"
+		description = "manual snapshot"
 	}
 	switch src.Tool {
 	case "snapper":
